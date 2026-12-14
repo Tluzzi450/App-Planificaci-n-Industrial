@@ -1018,7 +1018,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 <footer>
   Datos: Ordenanzas UTN 1908 y 2141 (plan 2023) + horarios oficiales FRH (horarios.frh.utn.edu.ar).<br>
   Herramienta no oficial de ayuda a la planificación: confirmá siempre inscripciones y correlatividades en Autogestión.<br>
-  <span style="opacity:.75">Versión 2026.11.16e · <span id="pieModo"></span></span>
+  <span style="opacity:.75">Versión 2026.12.14 · <span id="pieModo"></span></span>
 </footer>
 <div id="pantallaLogin">
   <div class="login-izq">
@@ -2565,6 +2565,7 @@ const CALENDARIO_ACAD = [
   {d:"2026-12-07", t:"Feriado con fines turísticos", k:"feriado"},
   {d:"2026-12-08", t:"Inmaculada Concepción de la Virgen María", k:"feriado"},
   {d:"2026-12-25", t:"Navidad", k:"feriado"},
+  // ---- 2027 (Res. CD N.º 500/2026) ----
   {d:"2027-01-01", t:"Año Nuevo", k:"feriado"},
   {d:"2027-02-08", h:"2027-02-09", t:"Carnaval", k:"feriado"},
   {d:"2027-02-09", h:"2027-03-06", t:"Inscripción a exámenes por autogestión", k:"acad"},
@@ -2573,7 +2574,49 @@ const CALENDARIO_ACAD = [
   {d:"2027-03-08", h:"2027-03-20", t:"Reinscripción anual y cuatrimestral", k:"acad"},
   {d:"2027-03-22", h:"2027-03-27", t:"Reinscripción de 1.º nivel (recursantes)", k:"acad"},
   {d:"2027-03-24", t:"Día Nacional de la Memoria por la Verdad y la Justicia", k:"feriado"},
+  {d:"2027-03-25", t:"Jueves Santo", k:"feriado"},
+  {d:"2027-03-26", t:"Viernes Santo", k:"feriado"},
+  {d:"2027-03-27", t:"Sábado de Gloria", k:"feriado"},
   {d:"2027-03-29", t:"Inicio de clases del ciclo 2027", k:"acad"},
+  {d:"2027-04-02", t:"Día del Veterano y de los Caídos en Malvinas", k:"feriado"},
+  {d:"2027-04-19", h:"2027-04-24", t:"Inscripción a exámenes por autogestión", k:"acad"},
+  {d:"2027-05-01", t:"Día del Trabajador", k:"feriado"},
+  {d:"2027-05-03", h:"2027-05-08", t:"Exámenes finales (1 llamado, sin suspensión de clases)", k:"acad"},
+  {d:"2027-05-25", t:"Día de la Revolución de Mayo", k:"feriado"},
+  {d:"2027-06-21", t:"Paso a la Inmortalidad del Gral. Güemes", k:"feriado"},
+  {d:"2027-07-09", t:"Día de la Independencia", k:"feriado"},
+  {d:"2027-07-12", h:"2027-08-04", t:"Inscripción a exámenes por autogestión", k:"acad"},
+  {d:"2027-07-17", t:"Finalización de clases del 1.º cuatrimestre (1.º a 5.º año)", k:"acad"},
+  {d:"2027-07-19", h:"2027-07-24", t:"Receso académico", k:"acad"},
+  {d:"2027-07-26", h:"2027-08-07", t:"Exámenes finales (2 llamados por asignatura)", k:"acad"},
+  {d:"2027-07-26", h:"2027-08-07", t:"Reinscripción (sólo asignaturas cuatrimestrales)", k:"acad"},
+  {d:"2027-08-09", t:"Continuación de clases de asignaturas anuales (2.º cuatrimestre)", k:"acad"},
+  {d:"2027-08-09", t:"Inicio de clases de asignaturas cuatrimestrales", k:"acad"},
+  {d:"2027-08-16", t:"Paso a la Inmortalidad del Gral. San Martín", k:"feriado"},
+  {d:"2027-08-19", t:"Día de la Universidad Tecnológica Nacional", k:"feriado"},
+  {d:"2027-08-30", h:"2027-09-04", t:"Inscripción a exámenes por autogestión", k:"acad"},
+  {d:"2027-09-13", h:"2027-09-18", t:"Exámenes finales (1 llamado, sin suspensión de clases)", k:"acad"},
+  {d:"2027-09-21", t:"Día del Estudiante", k:"feriado"},
+  {d:"2027-10-11", t:"Día del Respeto a la Diversidad Cultural", k:"feriado"},
+  {d:"2027-11-20", t:"Día de la Soberanía Nacional", k:"feriado"},
+  {d:"2027-11-22", h:"2027-12-15", t:"Inscripción a exámenes por autogestión (llamado de diciembre)", k:"acad"},
+  {d:"2027-11-26", t:"Día del Trabajador Nodocente", k:"feriado"},
+  {d:"2027-11-27", t:"Finalización de clases de asignaturas anuales", k:"acad"},
+  {d:"2027-11-27", t:"Finalización de clases de asignaturas cuatrimestrales", k:"acad"},
+  {d:"2027-11-29", h:"2027-12-18", t:"Exámenes finales (3 llamados por asignatura)", k:"acad"},
+  {d:"2027-12-08", t:"Inmaculada Concepción de la Virgen María", k:"feriado"},
+  {d:"2027-12-12", h:"2028-03-04", t:"Inscripción a exámenes por autogestión (llamado de febrero)", k:"acad"},
+  {d:"2027-12-13", h:"2027-12-18", t:"Reinscripción (2.º a 4.º nivel)", k:"acad"},
+  {d:"2027-12-25", t:"Navidad", k:"feriado"},
+  // ---- verano 2028: lo que la Facultad ya publicó, para que enero y febrero no queden en blanco ----
+  {d:"2028-01-01", t:"Año Nuevo", k:"feriado"},
+  {d:"2028-02-14", h:"2028-02-26", t:"Recuperatorio de parciales", k:"acad"},
+  {d:"2028-02-14", h:"2028-03-07", t:"Exámenes finales (3 llamados por asignatura)", k:"acad"},
+  {d:"2028-02-28", h:"2028-02-29", t:"Carnaval", k:"feriado"},
+  {d:"2028-03-08", h:"2028-03-18", t:"Reinscripción anual y cuatrimestral", k:"acad"},
+  {d:"2028-03-15", h:"2028-03-18", t:"Reinscripción de 1.º nivel (recursantes)", k:"acad"},
+  {d:"2028-03-24", t:"Día Nacional de la Memoria por la Verdad y la Justicia", k:"feriado"},
+  {d:"2028-03-27", t:"Inicio de clases del ciclo 2028 (propuesto)", k:"acad"},
 ];
 
 /* Un evento se fija con el pin cuando falta este número de días o menos para que
