@@ -1,0 +1,11 @@
+{
+  "name": "planificador-academico",
+  "private": true,
+  "description": "Herramientas y pruebas. La app (index.html) no necesita nada de esto para funcionar.",
+  "scripts": {
+    "test": "node tests/correr.js",
+    "version": "node herramientas/version.js",
+    "servir": "npx --yes http-server . -p 8080 -c-1"
+  },
+  "devDependencies": { "jsdom": "31.3.0" }
+}

@@ -143,7 +143,7 @@ service cloud.firestore {
         }
         function eventoValido() {
           let d = request.resource.data;
-          return d.keys().hasOnly(['titulo', 'fecha', 'hora', 'tipo', 'detalle', 'autor', 'autorNombre', 'creado', 'actualizado'])
+          return d.keys().hasOnly(['titulo', 'fecha', 'hora', 'tipo', 'detalle', 'autor', 'autorNombre', 'creado', 'actualizado', 'editor', 'editorNombre'])
               && d.titulo is string && d.titulo.size() > 0 && d.titulo.size() <= 120
               && d.fecha is string && d.fecha.size() == 10
               && d.autor is string
@@ -156,12 +156,19 @@ service cloud.firestore {
         allow create: if miembroDelGrupo() && eventoValido()
                       && request.resource.data.autor == request.auth.uid;
 
-        // Cada uno edita y borra lo suyo; quien creó el grupo puede con todo.
+        /* Edita cualquier integrante, aunque no lo haya cargado: el calendario es
+           del grupo, no de quien lo escribió primero. Lo que NO se puede tocar es
+           la autoría —quién lo cargó y cuándo—, para que el cambio quede siempre
+           atribuible, y 'editor' tiene que ser uno mismo: así nadie puede firmar
+           una edición con el nombre de otro. */
         allow update: if miembroDelGrupo() && eventoValido()
-                      && ( resource.data.autor == request.auth.uid
-                        || padre().creador == request.auth.uid )
-                      && request.resource.data.autor == resource.data.autor;
+                      && request.resource.data.autor == resource.data.autor
+                      && request.resource.data.autorNombre == resource.data.autorNombre
+                      && request.resource.data.creado == resource.data.creado
+                      && request.resource.data.editor == request.auth.uid;
 
+        /* Borrar sigue siendo de quien lo cargó, o del dueño del grupo. Editar se
+           deshace; borrar, no. */
         allow delete: if miembroDelGrupo()
                       && ( resource.data.autor == request.auth.uid
                         || padre().creador == request.auth.uid );

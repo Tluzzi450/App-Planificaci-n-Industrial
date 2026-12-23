@@ -13,7 +13,7 @@
  *
  * Ya no maneja notificaciones push: ese módulo se quitó de la app.
  */
-const VERSION = "2026.12.14";
+const VERSION = "2026.12.23";
 const CACHE = "planificador-industrial-" + VERSION;
 
 const ESENCIALES = [
@@ -86,9 +86,6 @@ self.addEventListener("fetch", ev => {
 });
 
 // permite que la página fuerce la actualización sin esperar a que se cierren las pestañas
-/* ================= AVISOS DE EXÁMENES =================
-   El navegador entrega el aviso al service worker aunque la app esté cerrada:
-   por eso esto vive acá y no en la página. */
 self.addEventListener("message", ev => {
   if (ev.data === "actualizar-ya") self.skipWaiting();
 });
