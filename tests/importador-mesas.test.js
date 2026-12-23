@@ -22,6 +22,7 @@ console.log("\n=== 2. UN PEGADO INCOMPLETO AVISA ANTES DE PISAR ===");
  s.d.querySelector("#haProcesar").click(); await esperar(150);
  chk(ev("COMISIONES.length")===antes,"el primer clic no toca nada");
  chk(/quedarían sin ninguna/.test(s.d.querySelector("#haError").textContent),"y dice qué se perdería");
+ chk(s.d.querySelector("#haError").textContent.includes(`Tocá ${s.d.querySelector("#haProcesar").textContent} si`),"y nombra el botón como se ve");
  s.d.querySelector("#haProcesar").click(); await esperar(300);
  chk(ev("COMISIONES.length")===1,"el segundo clic aplica");
 }
