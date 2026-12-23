@@ -20,11 +20,12 @@ miembro edite eventos ajenos, y la app publicada usa las dos cosas. No se sabe c
 Tomás tiene que comparar en Firebase → Firestore → Reglas y publicar la de esta carpeta si no es la misma.
 
 ### 3. Limpiar el repo
-Restos de módulos quitados o subidas sueltas. Nada de esto lo usa la app:
-`.github/workflows/avisos.yml`, `enviar-avisos.js`, `icon-notif.png`, `index (1).html`, `index_2.html`,
-`manifest_1.webmanifest`, `pin-unificado.html`, `semaforo.html`.
-El workflow **sigue programado todos los días** a las 12:00 UTC. Una vez borrado, se pueden eliminar los secretos
-`VAPID_PUBLICA`, `VAPID_PRIVADA`, `VAPID_CONTACTO` y `FIREBASE_CUENTA`, y revocar esa cuenta de servicio en Google Cloud.
+Se quitan cinco subidas sueltas que la app no usa: `index (1).html`, `index_2.html`, `manifest_1.webmanifest`,
+`pin-unificado.html` y `semaforo.html`.
+
+**Se conservan** `.github/workflows/avisos.yml`, `enviar-avisos.js`, `icon-notif.png` y los secretos `VAPID_PUBLICA`,
+`VAPID_PRIVADA`, `VAPID_CONTACTO` y `FIREBASE_CUENTA`: el 23/12/2026 Tomás pidió volver a tener notificaciones push y
+pueden servir. El workflow sigue programado todos los días a las 12:00 UTC.
 
 ### 4. Horarios 2027
 El 14/12/2026 la página estaba a medio cargar: 70 comisiones de Industrial contra 113 del ciclo 2026. Faltaban tres materias de
