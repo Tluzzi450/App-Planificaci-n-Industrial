@@ -11,9 +11,10 @@
  *
  * Al publicar una versión nueva: cambiá VERSION. Eso descarta la caché vieja.
  *
- * Ya no maneja notificaciones push: ese módulo se quitó de la app.
+ * También muestra las notificaciones: el navegador se las entrega a este archivo
+ * aunque la app esté cerrada. Las manda avisos/Codigo.gs.
  */
-const VERSION = "2026.12.23";
+const VERSION = "2026.12.23b";
 const CACHE = "planificador-industrial-" + VERSION;
 
 const ESENCIALES = [
@@ -88,4 +89,36 @@ self.addEventListener("fetch", ev => {
 // permite que la página fuerce la actualización sin esperar a que se cierren las pestañas
 self.addEventListener("message", ev => {
   if (ev.data === "actualizar-ya") self.skipWaiting();
+});
+
+/* ================= NOTIFICACIONES ================= */
+self.addEventListener("push", ev => {
+  let d = {};
+  try { d = ev.data.json().data || {}; } catch (e) {}
+  // Siempre se muestra algo: Safari da de baja a quien recibe un aviso y no lo muestra.
+  ev.waitUntil(self.registration.showNotification(d.titulo || "Planificador UTN", {
+    body: d.cuerpo || "Hay novedades en tu agenda.",
+    icon: "./icon-192.png",
+    /* El de la barra de estado va sin fondo: Android arma la silueta con la
+       transparencia, y uno con fondo sólido sale como un cuadrado blanco. */
+    badge: "./icon-notif.png",
+    tag: d.tag || "planificador",
+    renotify: true,                    // el mismo evento otra vez: reemplaza, pero avisa
+    data: { url: d.url || "./?v=agenda" },
+  }));
+});
+
+/* Al tocarla: si la app ya está abierta se la trae al frente en esa solapa, en
+   vez de abrir otra. */
+self.addEventListener("notificationclick", ev => {
+  ev.notification.close();
+  const url = new URL((ev.notification.data || {}).url || "./?v=agenda", self.registration.scope);
+  if (!url.href.startsWith(self.registration.scope)) return;
+  ev.waitUntil((async () => {
+    const abiertas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const c = abiertas.find(x => x.url.startsWith(self.registration.scope));
+    if (!c) return self.clients.openWindow(url.href);
+    c.postMessage({ irA: url.search });
+    return c.focus();
+  })());
 });

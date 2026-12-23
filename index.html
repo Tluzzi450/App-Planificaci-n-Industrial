@@ -440,6 +440,11 @@ html[data-tema="oscuro"] .gr-nov .it .v.baja{background:#3d1620;color:#ff9fae}
 .inst-ok{display:flex;align-items:center;gap:10px;background:#eef8dc;border:1px solid #cfe8a2;
   color:var(--verde-txt);border-radius:10px;padding:14px 18px;font-weight:700;font-size:14px;max-width:620px}
 html[data-tema="oscuro"] .inst-ok{background:#1e3312;border-color:#3c5c26;color:#bde08a}
+/* ---------- notificaciones ---------- */
+.av-boton{order:4}
+.av-boton[hidden]{display:none}
+#avCuerpo .modal-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.av-lista{margin:0 0 14px;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--texto)}
 /* ---------- pin de eventos inminentes ---------- */
 /* ---------- pin de eventos inminentes ---------- */
 /* El pin: el recuadro rojo de siempre, ahora sólo con lo que está a 3 días o
@@ -871,6 +876,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
             <input type="file" id="inpImportar" accept=".json" hidden>
           </div>
           <div class="mc-gr">
+            <button class="btn" id="btnAvisos" title="Recibir avisos en este dispositivo aunque la app esté cerrada" hidden>🔔 Notificaciones</button>
             <button class="btn" id="btnInstalarApp" title="Instalar la app en este dispositivo">📲 Instalar la app</button>
             <button class="btn" id="btnActualizarApp" title="Buscar una versión nueva del planificador">🔄 Buscar actualización</button>
           </div>
@@ -962,6 +968,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
         <div class="ag-export">
           <button class="btn" id="btnIcsExamenes">📅 Exportar todo al calendario</button>
           <span class="nota">Con avisos 5, 2 y 1 día antes</span>
+          <button class="btn av-boton" data-avisos hidden>🔔 Activar notificaciones</button>
         </div>
         <div class="ag-modos" id="agModos"></div>
         <div id="proximos10"></div>
@@ -1018,7 +1025,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 <footer>
   Datos: Ordenanzas UTN 1908 y 2141 (plan 2023) + horarios oficiales FRH (horarios.frh.utn.edu.ar).<br>
   Herramienta no oficial de ayuda a la planificación: confirmá siempre inscripciones y correlatividades en Autogestión.<br>
-  <span style="opacity:.75">Versión 2026.12.23 · <span id="pieModo"></span></span>
+  <span style="opacity:.75">Versión 2026.12.23b · <span id="pieModo"></span></span>
 </footer>
 <div id="pantallaLogin">
   <div class="login-izq">
@@ -2999,13 +3006,14 @@ async function compartirConGrupo(e){
     const g = grupos.find(x => x.id === b.dataset.cp); if (!g) return;
     b.disabled = true; b.querySelector(".m").textContent = "guardando…";
     try {
-      await FB.F.addDoc(FB.F.collection(FB.db,"grupos",g.id,"eventos"), {
+      const ref = await FB.F.addDoc(FB.F.collection(FB.db,"grupos",g.id,"eventos"), {
         titulo: mat.slice(0,120), fecha: e.fecha, hora: e.hora || "",
         tipo: TIPO_EX_A_GRUPO[e.tipo] || "otro",
         detalle: (e.detalle || "").slice(0,500),
         autor: usuario.uid, autorNombre: miNombre(),
         creado: new Date().toISOString(), actualizado: new Date().toISOString(),
       });
+      avisarAlGrupo(g.id, ref.id);
       cerrarModal();
       toast(`Compartido con ${g.nombre}`);
       if (vista === "compartido") grRefrescar();
@@ -3679,7 +3687,7 @@ async function cargarFirebase(){
     if (u){ try{ localStorage.setItem(CLAVE_SYNC,"1"); localStorage.setItem(CLAVE_LOGIN_VISTO,"1"); }catch(e){}
             cerrarLogin();     // cubre también la vuelta del inicio de sesión por redirección
             try{ await sincronizarAlEntrar(); }catch(e){ toast("No se pudo sincronizar: "+explicar(e)); }
-            precargarGrupos(); }
+            precargarGrupos(); refrescarAvisos(); }
     else { try{ localStorage.removeItem(CLAVE_SYNC); }catch(e){}
            if (cortarEscucha){ cortarEscucha(); cortarEscucha=null; } }
     pintarBotonSync();
@@ -3876,8 +3884,10 @@ function grModalEvento(ev){
        alimenta el "editado por" y las novedades. */
     if (ev){ datos.editor = usuario.uid; datos.editorNombre = miNombre(); }
     try {
-      if (ev) await FB.F.setDoc(FB.F.doc(FB.db,"grupos",g.id,"eventos",ev.id), datos);
-      else    await FB.F.addDoc(FB.F.collection(FB.db,"grupos",g.id,"eventos"), datos);
+      let id = ev && ev.id;
+      if (ev) await FB.F.setDoc(FB.F.doc(FB.db,"grupos",g.id,"eventos",id), datos);
+      else    id = (await FB.F.addDoc(FB.F.collection(FB.db,"grupos",g.id,"eventos"), datos)).id;
+      avisarAlGrupo(g.id, id);
       cerrarModal(); await grRefrescar(); toast(ev?"Evento actualizado":"Evento agregado");
     } catch(err){ toast("No se pudo guardar: " + explicar(err)); }
   };
@@ -4145,7 +4155,7 @@ function grListadoHTML(fut, pas, g){
 const grQuienToco = e => e.editor || e.autor;
 const grQuienTocoNombre = e => e.editorNombre || e.autorNombre || "alguien";
 
-/* Novedades: no hacen falta avisos push ni un registro aparte. Cada evento ya
+/* Novedades: no hace falta un registro aparte. Cada evento ya
    guarda quién lo tocó y cuándo, así que alcanza con comparar contra la última
    vez que miraste este grupo. */
 function novedadesSinVer(g){
@@ -4314,6 +4324,7 @@ function renderCompartido(){
       <button class="btn" id="grCrear2">Crear otro grupo</button>
       <button class="btn" id="grUnirse2">Entrar con un código</button>
       <button class="btn" id="grIcs" title="Descargar los eventos del grupo con avisos">📅 Exportar</button>
+      <button class="btn av-boton" data-avisos hidden>🔔 Activar notificaciones</button>
     </div>
     ${grError?`<div class="aviso">${escHTML(grError)}</div>`:""}
     <div class="gr-aviso">${g.miembros.length} de ${GR_MAX} integrantes · se actualiza al abrir la pestaña o con ↻</div>
@@ -4340,6 +4351,7 @@ function renderCompartido(){
   if (vaciar) vaciar.onclick = () => vaciarCalendario(g);
   const bIcs = $("#grIcs");
   if (bIcs) bIcs.onclick = exportarGrupoIcs;
+  pintarAccesosAvisos();
   $("#grNuevo").onclick   = () => grModalEvento(null);
   $("#grCrear2").onclick  = grCrear;
   $("#grUnirse2").onclick = grUnirse;
@@ -4605,7 +4617,7 @@ function abrirModalSync(){
         if (!s.exists()) return toast("Todavía no hay nada en la nube");
         if (await preguntarConflicto(ST.actualizado||"", s.data().actualizado||"", s.data().dispositivo)) aplicarRemoto(s.data(), true);
       }catch(e){ toast(explicar(e)); } };
-    $("#syncSalir").onclick=async()=>{ try{ await FB.A.signOut(FB.auth); cerrarModal(); toast("Sesión cerrada. Tus datos siguen en este dispositivo."); }catch(e){ toast(explicar(e)); } };
+    $("#syncSalir").onclick=async()=>{ try{ await quitarAvisos().catch(()=>{}); await FB.A.signOut(FB.auth); cerrarModal(); toast("Sesión cerrada. Tus datos siguen en este dispositivo."); }catch(e){ toast(explicar(e)); } };
     $("#velo").classList.add("abierto"); return;
   }
   m.innerHTML=`<button class="cerrar" onclick="cerrarModal()">✕</button>
@@ -4846,6 +4858,203 @@ function renderInstalar(){
     `<p style="margin-top:14px">Si no aparece por ningún lado, probá con Chrome en Android o Safari en iPhone: Firefox de escritorio no permite instalar.</p></div>`;
 }
 
+/* ================= NOTIFICACIONES =================
+   Avisos que llegan aunque la app esté cerrada: lo inminente, una vez por día, y
+   los cambios que hace otra persona en un calendario compartido.
+
+   Acá sólo se anota el dispositivo y se pide el envío. Quien manda es el script
+   de avisos/Codigo.gs, que corre en Google Apps Script; su dirección va en
+   config.js (AVISOS_URL). Sin esa dirección no aparece nada de esto en la app. */
+const AVISOS_URL = (typeof window !== "undefined" && window.AVISOS_URL) || "";
+/* Las notificaciones usan una versión del SDK más nueva que el resto: la de
+   FB_VER no tiene el registro por dispositivo que hoy pide Firebase. Van en una
+   instancia aparte para no tocar el inicio de sesión, que ya anda. */
+const FB_VER_AVISOS = "13.5.1";
+/* Clave pública con la que el navegador ata la suscripción a Firebase. Es la que
+   Firebase trae por omisión para la web; no es un secreto. */
+const CLAVE_PUSH = "BDOU99-h67HcA6JeFXHbSNMu7e2yNNu3RzoMj8TM4W88jITfq7ZmPvIM1Iv-4_l2LxQcYwhqby2xGpWwzjfAnG4";
+/* Activarlas es una decisión de ESTE aparato, por eso no va en ST: ST se
+   sincroniza y las prendería solas en la computadora. */
+const LLAVE_AVISOS = "planificador-aparato-avisos";
+
+const avisosConfigurados = () => syncPosible() && /^https:\/\/script\.google\.com\//.test(AVISOS_URL);
+const avisosSoportados = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function aparatoAvisos(){
+  try{ return JSON.parse(localStorage.getItem(LLAVE_AVISOS)) || null; }catch(e){ return null; }
+}
+function anotarAparato(a){
+  try{ a ? localStorage.setItem(LLAVE_AVISOS, JSON.stringify(a)) : localStorage.removeItem(LLAVE_AVISOS); }catch(e){}
+}
+const avisosActivos = () => { const a = aparatoAvisos();
+  return !!(a && usuario && a.uid === usuario.uid && avisosSoportados() && Notification.permission === "granted"); };
+
+let mensajeria = null;
+async function cargarMensajeria(){
+  if (mensajeria) return mensajeria;
+  const base = `https://www.gstatic.com/firebasejs/${FB_VER_AVISOS}/`;
+  const [app, M] = await Promise.all([import(base+"firebase-app.js"), import(base+"firebase-messaging.js")]);
+  return mensajeria = { M, m: M.getMessaging(app.initializeApp(FB_CONFIG)) };
+}
+const claveDe = sub => { const k = sub && sub.options && sub.options.applicationServerKey;
+  return k ? btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"") : ""; };
+
+/* Deja este aparato registrado en Firebase y devuelve su identificador. */
+async function registrarAparato(){
+  const { M, m } = await cargarMensajeria();
+  const reg = await conLimite(navigator.serviceWorker.ready);
+  let sub = await reg.pushManager.getSubscription();
+  /* Quien tuvo las notificaciones de la primera versión puede conservar una
+     suscripción hecha con otra clave. Firebase la reutilizaría sin mirar y los
+     envíos fallarían: hay que darla de baja antes. */
+  if (sub && claveDe(sub) && claveDe(sub) !== CLAVE_PUSH){ await sub.unsubscribe(); sub = null; }
+  /* Si el navegador perdió la suscripción, Firebase no se entera hasta una semana
+     después: se borra el registro viejo para que haga uno nuevo ahora. */
+  if (!sub && aparatoAvisos()) await M.unregister(m).catch(()=>{});
+  return conLimite(new Promise((res, rech) => {
+    M.onRegistered(m, res);
+    M.register(m, { vapidKey: CLAVE_PUSH, serviceWorkerRegistration: reg }).catch(rech);
+  }), 20000);
+}
+const refAparato = fid => FB.F.doc(FB.db, "aparatos", fid);
+async function guardarAparato(fid){
+  const uid = usuario.uid;
+  await conLimite(FB.F.setDoc(refAparato(fid), { uid, dispositivo: dispositivo(), actualizado: new Date().toISOString() }));
+  anotarAparato({ fid, uid, visto: Date.now() });
+}
+
+async function activarAvisos(){
+  // el permiso se pide primero: el navegador exige que sea parte del toque
+  const p = await Notification.requestPermission();
+  if (p !== "granted") return false;
+  await guardarAparato(await registrarAparato());
+  return true;
+}
+async function quitarAvisos(){
+  const a = aparatoAvisos(); if (!a) return;
+  anotarAparato(null);
+  if (FB && usuario && a.uid === usuario.uid) await conLimite(FB.F.deleteDoc(refAparato(a.fid)), 5000).catch(()=>{});
+  /* Se corta también del lado del navegador: aunque el borrado de arriba falle
+     por falta de conexión, a este aparato no le llega nada más. */
+  if (avisosSoportados()){
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = reg && await reg.pushManager.getSubscription();
+    if (sub) await sub.unsubscribe();
+  }
+  /* Y en Firebase, para que la próxima activación arranque de cero. */
+  await cargarMensajeria().then(({ M, m }) => conLimite(M.unregister(m), 5000)).catch(()=>{});
+}
+
+/* Una vez por día, al abrir la app, se confirma que el registro siga vivo: los
+   navegadores lo vencen o lo cambian por su cuenta. */
+async function refrescarAvisos(){
+  pintarAccesosAvisos();
+  const a = aparatoAvisos();
+  if (!a || !usuario || !avisosConfigurados() || !avisosSoportados()) return;
+  try {
+    // entró otra persona en este aparato: no tiene que ver los avisos de la anterior
+    if (a.uid !== usuario.uid) return void await quitarAvisos();
+    if (Notification.permission !== "granted" || Date.now() - (a.visto||0) < 86400000) return;
+    const fid = await registrarAparato();
+    if (fid !== a.fid) FB.F.deleteDoc(refAparato(a.fid)).catch(()=>{});
+    await guardarAparato(fid);
+  } catch(e){}                       // sin conexión: se reintenta la próxima vez
+  finally { pintarAccesosAvisos(); }
+}
+
+async function pedirEnvio(datos){
+  const token = await FB.auth.currentUser.getIdToken();
+  // texto plano a propósito: con JSON el navegador hace una consulta previa que Apps Script no contesta
+  const r = await fetch(AVISOS_URL, { method:"POST", body: JSON.stringify({ ...datos, token }), keepalive: true });
+  return r.json();
+}
+/* No se espera ni se informa si falla: el evento ya quedó guardado, y el resto lo
+   ve igual en Novedades. */
+function avisarAlGrupo(grupo, evento){
+  if (!avisosConfigurados() || !grupo || !evento) return;
+  pedirEnvio({ accion:"evento", grupo, evento }).catch(()=>{});
+}
+
+function pintarAccesosAvisos(){
+  const ver = avisosConfigurados(), si = ver && avisosActivos();
+  const b = $("#btnAvisos");
+  if (b){ b.hidden = !ver; b.textContent = si ? "🔔 Notificaciones activadas" : "🔔 Notificaciones"; }
+  $$("[data-avisos]").forEach(x => {
+    x.hidden = !ver;
+    x.textContent = si ? "🔔 Notificaciones activadas" : "🔔 Activar notificaciones";
+    x.onclick = abrirModalAvisos;
+  });
+}
+
+function abrirModalAvisos(){
+  $("#modal").innerHTML = `<button class="cerrar" onclick="cerrarModal()">✕</button>
+    <h3>Notificaciones</h3>
+    <div class="sub">Te llegan a este dispositivo aunque la app esté cerrada.</div>
+    <ul class="av-lista">
+      <li><b>Lo inminente:</b> un aviso a la mañana con lo que tenés hoy, mañana o en 3 días, tuyo o de tus grupos.
+        Las fechas de la facultad, el día anterior.</li>
+      <li><b>Calendario compartido:</b> apenas otra persona agrega o modifica un evento.</li>
+    </ul>
+    <div id="avCuerpo"></div>`;
+  $("#velo").classList.add("abierto");
+  pintarModalAvisos();
+}
+function pintarModalAvisos(){
+  const c = $("#avCuerpo"); if (!c) return;
+  const aviso = t => void (c.innerHTML = `<div class="aviso">${t}</div>`);
+  // en iPhone sólo existen con la app en la pantalla de inicio
+  if (esIOS() && !yaInstalada()){
+    c.innerHTML = `<div class="aviso">En iPhone y iPad las notificaciones sólo funcionan con la app instalada.
+      Instalala, abrila desde su ícono y activalas ahí.</div>
+      <div class="modal-acc"><button class="btn primario" id="avInstalar">Ver cómo instalarla</button></div>`;
+    $("#avInstalar").onclick = abrirModalInstalar;
+    return;
+  }
+  if (navegadorIncrustado()) return aviso("Estás dentro del visor de otra app, que no permite notificaciones. Abrí el planificador en Chrome o Safari.");
+  if (!avisosSoportados()) return aviso("Este navegador no permite notificaciones. Probá con Chrome, Edge o Firefox.");
+  if (!usuario){
+    c.innerHTML = `<div class="aviso">Hace falta iniciar sesión: los avisos salen de la agenda guardada en tu cuenta.</div>
+      <div class="modal-acc"><button class="btn primario" id="avLogin">Iniciar sesión</button></div>`;
+    $("#avLogin").onclick = () => { cerrarModal(); abrirLogin(); };
+    return;
+  }
+  if (Notification.permission === "denied")
+    return aviso("Las notificaciones están bloqueadas para este sitio. Habilitalas desde el candado de la barra de direcciones o desde los ajustes de la app en tu celular, y volvé a entrar acá.");
+
+  const si = avisosActivos();
+  c.innerHTML = `${si ? `<div class="inst-ok">✅ Activadas en este dispositivo.</div>` : ""}
+    <p style="font-size:12px;color:var(--muted);margin:12px 0 0">Para armar el aviso diario, un proceso automático lee la agenda guardada en tu cuenta. Tus compañeros no la ven.</p>
+    <div class="modal-acc">${si
+      ? `<button class="btn" id="avQuitar">Desactivar</button><button class="btn primario" id="avPrueba">Enviar una prueba</button>`
+      : `<button class="btn primario" id="avActivar">Activar en este dispositivo</button>`}</div>`;
+  const hacer = (id, espera, f) => { const b = $(id); if (b) b.onclick = async () => {
+    b.disabled = true; b.textContent = espera;
+    try { await f(); } catch(e){ toast("No se pudo: " + explicar(e)); }
+    pintarModalAvisos(); pintarAccesosAvisos();
+  }; };
+  hacer("#avActivar", "Activando…", async () =>
+    toast(await activarAvisos() ? "Notificaciones activadas" : "No diste el permiso, así que quedan desactivadas"));
+  hacer("#avQuitar", "Desactivando…", async () => { await quitarAvisos(); toast("Notificaciones desactivadas en este dispositivo"); });
+  hacer("#avPrueba", "Enviando…", async () => {
+    const r = await conLimite(pedirEnvio({ accion:"prueba", fid: aparatoAvisos().fid }), 30000);
+    toast(r.ok ? "Enviada: te llega en unos segundos" : "No se pudo enviar: " + (r.error || "Probá desactivarlas y activarlas de nuevo"));
+  });
+}
+$("#btnAvisos").onclick = abrirModalAvisos;
+pintarAccesosAvisos();
+
+/* Al tocar un aviso con la app ya abierta, el service worker manda a dónde ir. */
+function irDesdeAviso(url){
+  const q = new URLSearchParams(String(url).split("?")[1] || ""), v = q.get("v"), g = q.get("g");
+  if (!VISTAS.includes(v)) return;
+  if (g && /^[\w-]{1,64}$/.test(g)){ ST.grupoActivo = g; guardar(); }
+  const b = document.querySelector(`.nav-int button[data-vista="${v}"]`);
+  if (b) b.click();
+}
+if (navigator.serviceWorker && navigator.serviceWorker.addEventListener)
+  navigator.serviceWorker.addEventListener("message", ev => {
+    if (ev.data && typeof ev.data.irA === "string") irDesdeAviso(ev.data.irA);
+  });
+
 /* ================= PWA: registro y actualizaciones =================
    Sólo corre servido por http(s); como archivo suelto no hay service worker. */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
@@ -4894,9 +5103,7 @@ function avisarActualizacion(reg){
 (function(){
   const v=new URLSearchParams(location.search).get("v");
   if (v === "instalar") return void abrirModalInstalar();
-  if(!v || !VISTAS.includes(v)) return;
-  const b=document.querySelector(`.nav-int button[data-vista="${v}"]`);
-  if(b) b.click();
+  if (v) irDesdeAviso(location.search);
 })();
 
 </script>

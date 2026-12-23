@@ -33,6 +33,7 @@ No lo leas entero: buscá las secciones por sus comentarios `/* ===== NOMBRE ===
 | `sw.js` | service worker: red primero para el HTML, caché primero para el resto. `VERSION` descarta la caché |
 | `firestore.rules` | reglas; se publican **a mano** en la consola de Firebase |
 | `config.js` | configuración web de Firebase. Es pública por diseño; sin ella la app anda sin cuentas |
+| `avisos/Codigo.gs` | envía las notificaciones; se pega **a mano** en Google Apps Script. Ver `docs/NOTIFICACIONES.md` |
 | `datos/` | generado y fuera de git; no es la fuente de verdad |
 
 **Datos embebidos:** `CARRERA`, `CATALOGO` (57 materias, correlativas, mesas), `COMISIONES_RAW` (315, de las que se usan
@@ -49,7 +50,7 @@ con `render()`. Materias: `sin | cursando | regular | aprobada | desaprobada`. L
 **Vistas** (`data-vista`): `materias grilla agenda compartido mapa simulador avance`, en orden fijo.
 
 **Firestore:** `usuarios/{uid}` (sólo su dueño), `grupos/{gid}` con `eventos` y `comentarios` (sólo miembros, hasta 10),
-`invitaciones/{codigo}` (se lee por código exacto, no se puede listar).
+`invitaciones/{codigo}` (se lee por código exacto, no se puede listar), `aparatos/{fid}` (dispositivos con notificaciones; nadie los lee).
 
 ## Cómo trabajar
 
@@ -72,8 +73,7 @@ con `render()`. Materias: `sin | cursando | regular | aprobada | desaprobada`. L
 
 ## No hacer sin pedido explícito
 
-- Volver a poner notificaciones push. Se quitaron por costo de mantenimiento.
 - Volver a agregar Práctica Supervisada, chat grupal (hay comentarios por evento) o solapas reordenables.
 - Estadísticas que comparen estudiantes: las reglas lo impiden a propósito.
 - Automatizar la bajada de `horarios.frh.utn.edu.ar`. El código fuente lo copia una persona.
-- Subir claves privadas o la cuenta de servicio de Firebase. Van sólo en GitHub Secrets.
+- Subir claves privadas o la cuenta de servicio de Firebase. Va sólo en las Propiedades del script de Apps Script.

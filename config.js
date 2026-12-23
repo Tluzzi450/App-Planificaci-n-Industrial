@@ -27,3 +27,7 @@ window.FB_CONFIG = {
   appId: "1:675416913545:web:c679295febe97ad38c7858",
   measurementId: "G-HJ477WDKVP"
 };
+
+/* Dirección del script que manda las notificaciones: termina en /exec.
+   Vacía = la app no muestra nada de notificaciones. Ver docs/NOTIFICACIONES.md. */
+window.AVISOS_URL = "";

@@ -5,7 +5,7 @@ rules_version = '2';
  * Copialas tal cual en la consola de Firebase:
  *     Firestore Database -> Reglas -> pegar -> Publicar
  *
- * Tres cosas guardadas acá, y ninguna deja ver nada de las otras:
+ * Cuatro cosas guardadas acá, y ninguna deja ver nada de las otras:
  *
  *   usuarios/{uid}          El progreso personal. Sólo su dueño, siempre.
  *   grupos/{gid}            Un calendario compartido de hasta 10 personas.
@@ -14,6 +14,7 @@ rules_version = '2';
  *   invitaciones/{codigo}   El puente para poder entrar con un código. Es un
  *                           documento minúsculo, cuyo identificador ES el propio
  *                           código, y adentro sólo dice a qué grupo apunta.
+ *   aparatos/{fid}          Los dispositivos con notificaciones activadas.
  *
  * Por qué existe "invitaciones": para sumarse a un grupo hay que encontrarlo a
  * partir del código, y buscar dentro de una colección obligaría a permitir leer
@@ -48,11 +49,22 @@ service cloud.firestore {
       allow write: if esDuenio(uid) && soloCamposEsperados() && tamanioRazonable();
     }
 
-    /* La colección 'avisos' vivía acá: guardaba una suscripción de notificaciones
-       por aparato y las fechas de los exámenes, para el proceso que mandaba los
-       avisos al celular. Ese módulo se quitó de la app, así que la colección ya
-       no se escribe ni se lee desde ningún lado y queda cerrada como todo lo
-       demás por la regla general del final. */
+    // ---------------------------------------------------------------- notificaciones
+    /* Un documento por aparato con las notificaciones activadas. El identificador
+       es el que Firebase le da a ese aparato: es largo y al azar, y nadie puede
+       leer ni listar esta colección. Sólo la usa el script que envía, que entra
+       con la cuenta de servicio y no pasa por estas reglas.
+       Si en el mismo aparato entra otra persona, el documento pasa a ser suyo. */
+    match /aparatos/{fid} {
+      allow create, update: if autenticado()
+                    && fid.size() <= 64
+                    && request.resource.data.keys().hasOnly(['uid', 'dispositivo', 'actualizado'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.dispositivo is string && request.resource.data.dispositivo.size() <= 40
+                    && request.resource.data.actualizado is string && request.resource.data.actualizado.size() <= 40;
+      allow delete: if autenticado() && resource.data.uid == request.auth.uid;
+      allow read:   if false;
+    }
 
     // ---------------------------------------------------------------- invitaciones
     /* El identificador del documento es el código (por ejemplo "JVQ3-DDHJ").

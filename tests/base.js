@@ -23,6 +23,7 @@ async function abrir(est={},op={}){
     setItem:(k,v)=>{store[k]=v},removeItem:k=>{delete store[k]},clear:()=>{}}});
    w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});
    w.HTMLCanvasElement.prototype.getContext=()=>null;
+   if(op.avisos) w.AVISOS_URL=op.avisos;
    w.FB_CONFIG={apiKey:"X",authDomain:"x.firebaseapp.com",projectId:"x"};
    w.errores=[];w.addEventListener("error",e=>w.errores.push(e.message));
   }});
@@ -35,8 +36,8 @@ const EVG=(t,f,x={})=>({titulo:t,fecha:f,hora:"",tipo:"parcial",detalle:"",
  autor:"u2",autorNombre:"Beto",creado:"",actualizado:"",...x});
 const GRP=(id,nom,ev={})=>({id,nombre:nom,codigo:"AAAA-BBBB",creador:"u1",
  miembros:["u1"],nombres:{u1:"Ana"},creado:"",actualizado:"",__ev:ev});
-async function conGrupo(grupos,est={}){
- const s=await abrir(est);
+async function conGrupo(grupos,est={},op={}){
+ const s=await abrir(est,op);
  s.w.__F=fakeFB(grupos);
  s.w.eval('usuario={uid:"u1",displayName:"Ana"}; FB={A:{},F:window.__F,auth:{},db:{}};');
  s.d.querySelector('.nav-int button[data-vista="compartido"]').click();
