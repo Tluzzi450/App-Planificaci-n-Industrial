@@ -30,4 +30,4 @@ window.FB_CONFIG = {
 
 /* Dirección del script que manda las notificaciones: termina en /exec.
    Vacía = la app no muestra nada de notificaciones. Ver docs/NOTIFICACIONES.md. */
-window.AVISOS_URL = "";
+window.AVISOS_URL = "https://script.google.com/macros/s/AKfycbxNzpz4y7H8fLna65kqARO0eEpTGaI4b83kNGUfuCgEU9nXjLDVVnpISoXj-gDfN1IU/exec";

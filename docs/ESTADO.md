@@ -1,10 +1,10 @@
-# Estado del proyecto — 23 de diciembre de 2026
+# Estado del proyecto — 28 de diciembre de 2026
 
 ## Versiones
 
 - **Publicada** (repo público, revisado el 23/12/2026): `2026.12.14`.
-- **En esta carpeta**: `2026.12.23b`. Todavía sin publicar. Suma:
-  - notificaciones push (ver `NOTIFICACIONES.md`), apagadas hasta cargar `AVISOS_URL` en `config.js`;
+- **En esta carpeta**: `2026.12.28`. Todavía sin publicar. Suma:
+  - notificaciones push (ver `NOTIFICACIONES.md`), ya conectadas al script por `AVISOS_URL` en `config.js`;
   - lector de horarios que acepta «Industrial» e «Ingeniería Industrial» (la web cambió el rótulo en 2027; sin esto
     reconoce sólo las 5 comisiones de Inglés y pisa el resto);
   - aviso con las materias que quedarían sin horario antes de aplicar un pegado, y recién aplica con un segundo clic;
@@ -12,14 +12,12 @@
 
 ## Pendientes
 
-### 1. Publicar 2026.12.23b y encender las notificaciones
-Primero, resolver el punto 2. La puesta en marcha es la de `NOTIFICACIONES.md`. Falta la prueba de punta a punta con Firebase
-y celulares reales: hasta ahora se probó con un Firestore local y el envío simulado.
+### 1. Publicar 2026.12.28 y probar las notificaciones
+El script está publicado y programado desde el 28/12/2026, y contesta bien desde la dirección de la app. Falta subir la app
+y la prueba de punta a punta con celulares reales: el envío por Firebase todavía se probó sólo simulado.
 
-### 2. Confirmar las reglas de Firestore
-El `firestore.rules` del repo es **anterior** al de esta carpeta: no permite los campos `editor` / `editorNombre` ni que un
-miembro edite eventos ajenos, y la app publicada usa las dos cosas. No se sabe cuál está activa en la consola.
-Tomás tiene que comparar en Firebase → Firestore → Reglas y publicar la de esta carpeta si no es la misma.
+### 2. Reglas de Firestore: resuelto
+Las de esta carpeta se publicaron en la consola el 23/12/2026.
 
 ### 3. Limpiar el repo
 Se quitan cinco subidas sueltas que la app no usa: `index (1).html`, `index_2.html`, `manifest_1.webmanifest`,
