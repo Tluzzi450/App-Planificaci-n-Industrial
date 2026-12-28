@@ -3,6 +3,13 @@ const {chk,fin,esperar,abrir}=require("./base");
 const s=await abrir({estados:{1:"aprobada"}}); await esperar(350);
 const d=s.d, $=q=>d.querySelector(q);
 
+console.log("\n=== 0. LA CARRERA VA PRIMERO ===");
+{
+ chk($("header h1").textContent==="Ingeniería Industrial","el título es la carrera");
+ const orden=[...$(".head-int").children].map(e=>e.className).join(" ");
+ chk(orden==="logo-iso head-tit logo-marca head-acc",`el logo completo queda a la derecha — ${orden}`);
+}
+
 console.log("\n=== 1. ARRIBA QUEDAN DOS BOTONES ===");
 {
  const sueltos=[...d.querySelectorAll(".head-acc > .btn")].map(b=>b.id);

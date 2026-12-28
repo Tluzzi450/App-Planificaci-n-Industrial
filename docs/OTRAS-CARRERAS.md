@@ -175,7 +175,7 @@ En `app/index.html`, a mano:
 - `<title>` y la etiqueta `<meta name="description">`, arriba de todo.
 - El `<h1>` y el `<small>` del encabezado (buscá `class="head-tit"`).
 - El logo: es un `<svg>` embebido dentro de `<span class="logo-marca">`.
-  Reemplazá el SVG entero por el de tu facultad.
+  Reemplazá el SVG entero por el de tu facultad. En el celular se usa el isotipo, en `<span class="logo-iso">`.
 - Los colores están en `:root` del `<style>`: `--marca`, `--acento`, `--petrol`.
   Hay un segundo juego para el tema oscuro, en `html[data-tema="oscuro"]`.
 
