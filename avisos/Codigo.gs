@@ -160,11 +160,15 @@ function armarInminentes(hoy){
     }));
   });
 
-  /* Lo de la facultad se avisa sólo el día antes de que empiece: son fechas de
-     todos, y repetirlas tres veces taparía lo que cada uno tiene que rendir. */
-  const manana = sumarDias(hoy, 1);
-  facultad.filter(e => e.d === manana).forEach(e => uids.forEach(u =>
-    porUid[u].push({ fecha:e.d, q:e.t, clave:"facu|" + e.t, v:"agenda" })));
+  /* Calendario académico: 3 días y 1 día antes de que empiece. Los feriados, sólo
+     el día antes: no hay nada que preparar. De las inscripciones se avisa además
+     el día antes del cierre, que es lo que no se puede dejar pasar. */
+  const manana = sumarDias(hoy, 1), en3 = sumarDias(hoy, 3);
+  const deTodos = (fecha, q) => uids.forEach(u => porUid[u].push({ fecha, q, v:"agenda" }));
+  facultad.forEach(e => {
+    if (e.d === manana || (e.d === en3 && e.k !== "feriado")) deTodos(e.d, e.t);
+    if (e.h === manana && /inscripción/i.test(e.t)) deTodos(e.h, "Último día · " + e.t);
+  });
 
   const envios = [];
   aparatos.forEach(a => {
@@ -200,8 +204,8 @@ function datosDeLaApp(){
     const cat = html.match(/^const CATALOGO = (\{.*\});\s*$/m);
     if (cat) JSON.parse(cat[1]).materias.forEach(m => r.materias[m.o] = m.nombre);
     const i = html.indexOf("const CALENDARIO_ACAD = ["), cal = i < 0 ? "" : html.slice(i, html.indexOf("\n];", i));
-    const re = /^\s*\{d:"([\d-]{10})",.*?\bt:"([^"]*)"/gm;
-    let m; while ((m = re.exec(cal))) r.facultad.push({ d:m[1], t:m[2] });
+    const re = /^\s*\{d:"([\d-]{10})",(?:\s*h:"([\d-]{10})",)?\s*t:"([^"]*)",\s*k:"(\w+)"/gm;
+    let m; while ((m = re.exec(cal))) r.facultad.push({ d:m[1], h:m[2], t:m[3], k:m[4] });
     if (!cat || !r.facultad.length) console.warn("El index.html cambió de formato: faltan materias o calendario");
   } catch(e){ console.warn("No se pudo leer la app publicada: " + e); }
   return r;

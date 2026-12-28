@@ -2,8 +2,8 @@
 
 ## Versiones
 
-- **Publicada** (repo público, revisado el 23/12/2026): `2026.12.14`.
-- **En esta carpeta**: `2026.12.28`. Todavía sin publicar. Suma:
+- **Publicada** (28/12/2026): `2026.12.28b`, que suma avisos del calendario académico con anticipación y antes del cierre de inscripciones.
+- La 2026.12.28 sumó, sobre la 2026.12.14:
   - notificaciones push (ver `NOTIFICACIONES.md`), ya conectadas al script por `AVISOS_URL` en `config.js`;
   - lector de horarios que acepta «Industrial» e «Ingeniería Industrial» (la web cambió el rótulo en 2027; sin esto
     reconoce sólo las 5 comisiones de Inglés y pisa el resto);
@@ -12,19 +12,15 @@
 
 ## Pendientes
 
-### 1. Publicar 2026.12.28 y probar las notificaciones
-El script está publicado y programado desde el 28/12/2026, y contesta bien desde la dirección de la app. Falta subir la app
-y la prueba de punta a punta con celulares reales: el envío por Firebase todavía se probó sólo simulado.
+### 1. Notificaciones: terminar de confirmar
+Publicadas el 28/12/2026; Tomás hizo una primera prueba y anduvo. Falta ver en uso real el aviso de un cambio de grupo entre
+dos personas y el diario de las 8.
 
 ### 2. Reglas de Firestore: resuelto
 Las de esta carpeta se publicaron en la consola el 23/12/2026.
 
-### 3. Limpiar el repo
-Se quitan cinco subidas sueltas que la app no usa: `index (1).html`, `index_2.html`, `manifest_1.webmanifest`,
-`pin-unificado.html` y `semaforo.html`.
-
-También se quitan `.github/workflows/avisos.yml` y `enviar-avisos.js`: los reemplaza `avisos/Codigo.gs`. `icon-notif.png` se queda.
-Una vez publicado, se pueden borrar los secretos de GitHub que usaban y revocar esa clave.
+### 3. Restos del sistema de avisos anterior
+El repo ya está limpio. Falta borrar los secretos de GitHub que usaba y revocar esa clave: ver el final de `NOTIFICACIONES.md`.
 
 ### 4. Horarios 2027
 El 14/12/2026 la página estaba a medio cargar: 70 comisiones de Industrial contra 113 del ciclo 2026. Faltaban tres materias de

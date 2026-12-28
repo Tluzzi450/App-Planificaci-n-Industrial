@@ -3,7 +3,8 @@
 Llegan aunque la app esté cerrada. Son dos:
 
 - **Lo inminente:** un solo aviso por día, desde las 8, con lo que cada uno tiene hoy, mañana o en 3 días (agenda propia y
-  grupos). Las fechas de la facultad, sólo el día anterior.
+  grupos). El calendario académico, 3 días y 1 día antes; las inscripciones, también el día antes del cierre; los feriados,
+  sólo el día antes.
 - **Calendario compartido:** cuando alguien agrega o modifica un evento, le llega al resto del grupo.
 
 ## Cómo funciona

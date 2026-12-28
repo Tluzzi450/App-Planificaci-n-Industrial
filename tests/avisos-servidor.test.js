@@ -105,6 +105,20 @@ for(const [h,q] of [["2027-06-07T09:00:00Z","a las 6"],["2027-06-08T02:30:00Z","
 {
  const s=armar({"aparatos/f1":{uid:"u"}},{ahora:"2027-03-28T12:00:00Z"}); s.correr("revisarInminentes()");
  chk(s.env.length===1&&/^Mañana: Inicio de clases/.test(s.env[0].data.titulo),`las fechas de la facultad, el día antes — ${s.env[0]&&s.env[0].data.titulo}`);
+ const el=dia=>{const x=armar({"aparatos/f1":{uid:"u"}},{ahora:dia+"T12:00:00Z"});x.correr("revisarInminentes()");return x.env.map(m=>m.data.titulo).join()};
+ for(const [dia,q,quiero] of [
+  ["2027-04-16","calendario académico, 3 días antes","En 3 días: Inscripción a exámenes por autogestión"],
+  ["2027-04-17","nada 2 días antes",""],
+  ["2027-04-19","nada el día que empieza",""],
+  ["2027-04-23","el cierre de una inscripción, el día antes","Mañana: Último día · Inscripción a exámenes por autogestión"],
+  ["2027-05-07","el final de lo que no es inscripción no se avisa",""],
+  ["2027-05-22","un feriado no se avisa 3 días antes",""],
+  ["2027-05-24","y sí el día antes","Mañana: Día de la Revolución de Mayo"]]){
+  const r=el(dia); chk(r===quiero,`${q} — ${JSON.stringify(r)}`);
+ }
+ const filas=html.slice(html.indexOf("const CALENDARIO_ACAD = [")).split("\n];")[0].match(/\{d:"/g).length;
+ const leidas=s.correr("datosDeLaApp().facultad.length");
+ chk(leidas===filas,`se leen todas las fechas del calendario — ${leidas} de ${filas}`);
  const t=armar(base({"usuarios/beto":{datos:"{roto"}}),{pagina:"<html>otra cosa</html>"}); t.correr("revisarInminentes()");
  chk(t.env.length===3,"con datos rotos o la página cambiada, el resto sale igual");
 }
