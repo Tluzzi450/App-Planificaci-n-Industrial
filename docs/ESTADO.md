@@ -2,7 +2,8 @@
 
 ## Versiones
 
-- **2026.12.31**: en el celular la barra de solapas va fija abajo.
+- **2026.12.31b**: pantalla «Hoy», la primera al abrir la app.
+- La 2026.12.31: en el celular la barra de solapas va fija abajo.
 - La 2026.12.28c sumó el encabezado nuevo.
 - La 2026.12.28b (28/12/2026) sumó avisos del calendario académico con anticipación y antes del cierre de inscripciones.
 - La 2026.12.28 sumó, sobre la 2026.12.14:
@@ -32,6 +33,7 @@ tenía aulas. Se decidió esperar. Cuando esté completa:
 2. `node herramientas/importar-horarios.js pagina.html` — mirar qué materias se perderían.
 3. Si está bien: repetir con `--guardar`, después `aplicar-datos.js`.
 4. Cambiar `const CICLO`, el «horarios oficiales FRH 2026» del pie y el «cursando en 2026» del simulador.
+   «Hoy» también usa `CICLO` para avisar que el horario es de un año anterior.
    **Ojo:** `anioBase()` sale de `CICLO`, así que los años ya planificados en el simulador se corren uno.
 5. `npm run version`, `npm test`, revisar en el navegador.
 
@@ -43,13 +45,12 @@ Conviene cotejarlas a ojo una vez, sobre todo las de verano de 2028. El inicio d
 
 - **Cómo venís en lo que cursás**: parciales, recuperatorios y TP por materia. La condición de promoción la carga el
   estudiante, porque cambia según la cátedra.
-- **«Hoy»**: clases del día y lo inminente, arriba de la Agenda. No necesita datos nuevos.
 - **Mes y año de aprobación** (opcional por materia): habilita ritmo, evolución del promedio y proyección de egreso.
 - **Apuntes y enlaces por materia**, compartidos con el grupo. Requiere reglas nuevas.
 - **Vencimiento de la regularidad**: necesita la fecha anterior y el plazo de la normativa, que no está verificado.
 - **Adaptarla a otras carreras**: ver `OTRAS-CARRERAS.md`.
 
-La recomendación fue empezar por las dos primeras.
+La recomendación fue empezar por la primera.
 
 ## Decisiones tomadas
 
@@ -58,7 +59,8 @@ La recomendación fue empezar por las dos primeras.
 | Avisos | Notificaciones push desde el 23/12/2026, a pedido de Tomás: un aviso diario (hoy, mañana, 3 días) y los cambios de grupo al momento. Ver `NOTIFICACIONES.md`. En la app: pin rojo a 3 días o menos (no aparece en Calendario compartido), «Eventos próximos» del grupo a 7 días, burbujas en las solapas, .ics con alarmas y Google Calendar |
 | Burbujas | Sin eventos no se muestra nada, nunca «0». Mismo criterio en Agenda y Calendario compartido |
 | Encabezado | Título «Ingeniería Industrial», logo a la derecha y, en el celular, un solo renglón con el isotipo (lo eligió Tomás el 28/12/2026). Sólo tema y avatar; lo demás en el menú de cuenta. Anillo verde = sincronizado, amarillo = no |
-| Solapas en el celular | Fijas abajo (hasta 720 px): Materias, Horario, Agenda, Avance y «Más», que abre Calendario compartido, Mapa y Simulador. En la compu siguen arriba (pedido de Tomás, 31/12/2026) |
+| Solapas en el celular | Fijas abajo (hasta 720 px): Hoy, Materias, Horario, Agenda y «Más», que abre Calendario compartido, Mapa, Simulador y Avance. En la compu siguen arriba (pedido de Tomás, 31/12/2026) |
+| Hoy | Pantalla de inicio (pedido de Tomás, 31/12/2026). Se arma con el horario elegido, la agenda, el calendario académico y los grupos; no guarda datos propios. Un día de examen manda el examen. Ahí no van el pin ni el banner de inscripción. Si el horario cargado es de otro ciclo, lo aclara |
 | Eventos de grupo | Edita cualquier miembro y figura «editado por»; borra sólo el autor o quien creó el grupo |
 | Básicas | Sólo comisiones de Industrial, tanto en los datos embebidos como al importar |
 | Mapa | Tocar fija una materia. Color de línea = tipo de correlativa; anillo y pulso = dirección. «¿Y si la apruebo?» no guarda nada |

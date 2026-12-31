@@ -179,6 +179,35 @@ html,body{max-width:100%}
 main{max-width:1280px;margin:0 auto;padding:20px 18px 60px;min-width:0}
 h2{color:var(--petrol);font-size:20px;font-weight:800;margin:6px 0 14px}
 h3{color:var(--petrol);font-size:15px;font-weight:700}
+/* ---------- hoy ---------- */
+.hoy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+.hoy-cab{grid-column:1/-1}
+.hoy-cab p{color:var(--muted);font-weight:600}
+.hoy-cab h2{font-size:27px;line-height:1.2;margin:0 0 14px}
+.hoy h3{font-size:16px;font-weight:800;margin:18px 2px 8px}
+.hoy-col>h3:first-child{margin-top:0}
+.hoy-pral{display:block;width:100%;text-align:left;border:none;background:var(--marca);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--sombra)}
+.hoy-pral small{display:block;font-size:13px;color:#cfe3eb}
+.hoy-pral>b{display:block;font-size:21px;font-weight:800;line-height:1.25;margin:2px 0 12px;overflow-wrap:anywhere}
+.hoy-datos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px}
+.hoy-datos b{display:block;font-size:16px}
+.hoy-caja{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:0 12px;margin-bottom:10px;box-shadow:var(--sombra)}
+.hoy-fila{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:none;background:none;color:var(--texto);text-align:left;font-size:15px}
+.hoy-fila+.hoy-fila{border-top:1px solid var(--linea)}
+.hoy-fila .n{flex:none;width:52px;border-radius:9px;background:var(--suave);color:var(--petrol);padding:6px 0;text-align:center;font-weight:800;line-height:1.1}
+.hoy-fila .n small{display:block;font-size:12px;font-weight:600;color:inherit}
+.hoy-fila.pronto .n{background:var(--ambar);color:#1d2b32}
+.hoy-fila .q{flex:1;min-width:0;overflow-wrap:anywhere}
+.hoy-fila .q b{display:block;color:var(--petrol);line-height:1.3}
+.hoy-fila .q small{display:block;font-size:13px;color:var(--muted)}
+.hoy-fila svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hoy-fila:hover .q b{text-decoration:underline}
+.hoy-pral:focus-visible,.hoy-fila:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.hoy-inv{padding:14px 0}
+.hoy-inv p{margin-bottom:10px}
+.hoy-nota{font-size:13px;color:var(--muted);margin:0 2px 10px}
+.hoy-nota button{border:none;background:none;color:var(--petrol);font:inherit;font-weight:700;text-decoration:underline;padding:4px 0}
+@media(max-width:720px){ .hoy{grid-template-columns:minmax(0,1fr)} .hoy-cab h2{font-size:26px} .hoy-col+.hoy-col>h3:first-child{margin-top:18px} }
 /* ---------- estados ---------- */
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid transparent}
 .est-sin{background:#eef2f5;color:#61798a;border-color:#d5dfe6}
@@ -733,7 +762,7 @@ html[data-tema="oscuro"] .campo input:focus{box-shadow:0 0 0 3px rgba(142,205,23
   .head-acc>.btn{flex:none;font-size:12px;padding:6px 10px}
   .menu-cuenta{width:min(274px,calc(100vw - 24px))}
   /* La barra de solapas va fija abajo, al alcance del pulgar: cuatro solapas y
-     «Más», que abre un panel con las otras tres. Está dentro del encabezado,
+     «Más», que abre un panel con las otras cuatro. Está dentro del encabezado,
      que es pegajoso y no la ata; si alguna vez se le pone transform o filter al
      header, deja de quedar abajo. */
   nav{position:fixed;left:0;right:0;bottom:0;box-shadow:0 -2px 12px rgba(0,30,42,.22);
@@ -915,7 +944,8 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
   </div>
   <div class="franja"><i></i><i></i><i></i><i></i><i></i></div>
   <nav><div class="nav-int">
-    <button data-vista="materias" class="activa"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Materias</button>
+    <button data-vista="hoy" class="activa"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Hoy</button>
+    <button data-vista="materias"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Materias</button>
     <button data-vista="grilla"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12"/></svg><span class="nav-largo">Armar horario</span><span class="nav-corto">Horario</span></button>
     <button data-vista="agenda"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3 2 6M19 3l3 3"/></svg>Agenda<span id="badgeAgenda" class="badge" hidden></span></button>
     <!-- En la compu este contenedor no se dibuja (display:contents); en el
@@ -924,15 +954,17 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
     <button data-vista="compartido">Calendario compartido<span id="badgeCompartido" class="badge" hidden></span></button>
     <button data-vista="mapa">Mapa de correlativas</button>
     <button data-vista="simulador">Simulador de carrera</button>
+    <button data-vista="avance">Mi avance</button>
     </div>
-    <button data-vista="avance"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-9M10 20V4M16 20v-7M21 20H3"/></svg><span class="nav-largo">Mi avance</span><span class="nav-corto">Avance</span></button>
     <button id="btnMas" type="button" aria-expanded="false" aria-controls="navMas"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Más<span id="badgeMas" class="badge" hidden></span></button>
   </div></nav>
 </header>
 <main>
   <div id="pinEventos"></div>
   <div id="bannerInsc"></div>
-  <div id="vista-materias">
+  <div id="vista-hoy"></div>
+
+  <div id="vista-materias" hidden>
     <div class="filtros">
       <input type="search" id="buscador" placeholder="Buscar materia…" maxlength="60">
       <div class="seg" id="segFiltro">
@@ -1056,7 +1088,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 <footer>
   Datos: Ordenanzas UTN 1908 y 2141 (plan 2023) + horarios oficiales FRH 2026 (horarios.frh.utn.edu.ar).<br>
   Herramienta no oficial de ayuda a la planificación: confirmá siempre inscripciones y correlatividades en Autogestión.<br>
-  <span style="opacity:.75">Versión 2026.12.31 · <span id="pieModo"></span></span>
+  <span style="opacity:.75">Versión 2026.12.31b · <span id="pieModo"></span></span>
 </footer>
 <div id="pantallaLogin">
   <div class="login-izq">
@@ -1270,7 +1302,7 @@ const electivasHs = () => MATERIAS.filter(m=>m.electiva&&aprobada(m.o)).reduce((
 const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-let vista="materias";
+let vista="hoy";
 /* «Más» sólo se ve en el celular: abre las solapas que no entran abajo. Queda
    marcado cuando la vista abierta es una de ellas. */
 function abrirMas(v){
@@ -2550,6 +2582,7 @@ const CLAVE_BANNER="planificador-banner-oculto";
 function renderBanner(){
   const cont=$("#bannerInsc"); if(!cont) return;
   cont.innerHTML="";
+  if(vista==="hoy") return;   // «Hoy» ya muestra la inscripción entre lo que se viene
   const habil=MATERIAS.filter(m=>puedeRendir(m.o));
   const m=mesasConEstado().find(x=>x.insc==="abierta") ||
           mesasConEstado().find(x=>x.insc==="futura"&&x.diasParaApertura<=7);
@@ -2595,6 +2628,236 @@ function renderMesas(){
       <div class="hab">${habil.length?`Con tu estado actual podés rendir <b>${habil.length}</b>: ${habil.map(m=>m.nombre).join(", ")}`:"Todavía no tenés finales habilitados (regularizá materias para poder rendir)."}</div>
     </div>`;
   }).join("");
+}
+
+/* ================= HOY =================
+   La primera pantalla. No guarda nada propio: arma el día con el horario elegido,
+   los exámenes de la agenda, el calendario académico y los eventos de los grupos. */
+const HOY_ADELANTE = 30;      // cuántos días mira «Lo que se viene»
+const HOY_SIN_NOTA = 7;       // cuántos días sigue preguntando cómo te fue
+const RINDE = {parcial:"un parcial", recuperatorio:"un recuperatorio", coloquio:"un coloquio", final:"un final"};
+const masDias = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const enMin = h => { const m=/^(\d{1,2}):(\d{2})/.exec(h||""); return m ? +m[1]*60 + +m[2] : null; };
+const fmtLargo = f => new Date(f+"T00:00").toLocaleDateString("es-AR",{day:"numeric",month:"long"});
+const fmtDia = f => new Date(f+"T00:00").toLocaleDateString("es-AR",{weekday:"long",day:"numeric"}).replace(",","");
+const plural = (n,uno,varios) => n===1 ? `1 ${uno}` : `${n} ${varios}`;
+
+/* Entre qué fechas hay clases, según el calendario académico. Devuelve qué
+   cuatrimestre está en marcha ese día, o 0 si está fuera del período. Si ese año
+   el calendario no trae el inicio, no se puede saber: se toma como que hay. */
+function cuatrimestreDe(f){
+  const a=f.slice(0,4), busca=re=>(CALENDARIO_ACAD.find(e=>e.d.startsWith(a)&&re.test(e.t))||{}).d;
+  const ini=busca(/^Inicio de clases del ciclo/);
+  if(!ini) return CALENDARIO_ACAD.some(e=>e.d.startsWith(a)) ? 0 : 1;
+  const fin1=busca(/^Finalización de clases del 1/), ini2=busca(/^Continuación de clases/), fin2=busca(/^Finalización de clases de /);
+  if(f<ini || (fin2 && f>fin2)) return 0;
+  if(!fin1 || f<=fin1) return 1;
+  return !ini2 || f>=ini2 ? 2 : 0;
+}
+/* El día del no docente figura como no laborable, pero es sólo para ese personal. */
+const feriadoDe = f => CALENDARIO_ACAD.find(e=>e.k==="feriado" && e.d<=f && (e.h||e.d)>=f && !/no ?docente/i.test(e.t));
+
+/* Las clases de una fecha, con la comisión que la persona eligió en su horario. */
+const comsElegidas = () => todasComs().filter(c=>ST.grilla[c.orden]===claveCom(c));
+function clasesDe(fecha){
+  const f=isoDe(fecha), cu=cuatrimestreDe(f);
+  if(!cu || feriadoDe(f)) return [];
+  const out=[];
+  for(const c of comsElegidas()){
+    if((c.dictado==="1"||c.dictado==="2") && +c.dictado!==cu) continue;
+    for(const b of c.bloques||[]) if(b.dia===fecha.getDay())
+      out.push({clase:true, o:c.orden, curso:c.curso, ini:b.inicio, fin:b.fin, aula:b.aula||(c.modalidad==="virtual"?"Virtual":"")});
+  }
+  return out.sort((a,b)=>a.ini-b.ini);
+}
+/* El horario cargado es de un ciclo; si el año ya es otro, hay que avisarlo. */
+function cicloHorario(){
+  const d=ST.horarios && new Date(ST.horarios.actualizado);
+  return d && !isNaN(d) ? d.getFullYear()+(d.getMonth()>=10?1:0) : +CICLO;
+}
+/* Clases y exámenes de una fecha, juntos. Un parcial que cae en la hora de su
+   propia clase es una sola cosa: toma de ella el horario y el aula que falten. */
+function diaDe(fecha){
+  const f=isoDe(fecha); let cl=clasesDe(fecha);
+  const ex=examenesOrdenados().filter(e=>e.fecha===f).map(e=>{
+    const h=enMin(e.hora), x={ex:e, o:e.o, ini:h, fin:null, aula:""};
+    if(e.tipo==="final") return x;
+    const c=cl.find(c=>c.o===e.o && (h==null || (h>=c.ini && h<c.fin)));
+    if(c){ x.ini=h==null?c.ini:h; x.fin=c.fin; x.aula=c.aula; cl=cl.filter(y=>y!==c); }
+    return x;
+  });
+  return [...cl,...ex].sort((a,b)=>(a.ini==null?-1:a.ini)-(b.ini==null?-1:b.ini));
+}
+/* Un examen sin hora se da por terminado a las 20; con hora, dos horas después. */
+const terminaEn = x => x.fin!=null ? x.fin : x.ini!=null ? x.ini+120 : 20*60;
+const tituloDe = x => x.clase ? porOrden[x.o].nombre : `${TIPOS_EX[x.ex.tipo]||"Examen"} de ${nombreMateriaEx(x.ex)}`;
+const aulaTxt = a => !a ? "" : a==="Virtual" ? ", virtual" : `, aula ${a}`;
+function faltaTxt(min){
+  if(min<60) return `${min} min`;
+  const h=Math.floor(min/60), m=min%60;
+  return `${h} h${m?` ${m} min`:""}`;
+}
+
+/* Lo del calendario académico, con nombres cortos. */
+function acadCorto(e){
+  const t=e.t.replace(/\s*\(.*\)$/,"").replace(" por autogestión","");
+  return /^Finalización de clases/.test(t) ? "Fin de clases"
+       : /^Inicio de clases/.test(t) ? "Inicio de clases"
+       : /^Continuación de clases/.test(t) ? "Vuelven las clases" : t;
+}
+function acadHoy(tope){
+  const vistos=new Set();
+  return acadVigentes().filter(e=>e.k==="feriado" ? e.ini>0 && e.ini<=DIAS_PROXIMO : e.ini<=tope)
+    .map(e=>{
+      const curso=e.ini<=0, insc=/nscripción/.test(e.t);
+      return {d:curso?e.fin:e.ini, fecha:curso?e.hasta:e.d, curso, insc, e, ir:"acad:"+(curso?e.hasta:e.d), t:acadCorto(e),
+        s: e.k==="feriado" ? `No hay clases, ${fmtDia(e.d)}`
+         : curso ? (e.rango ? `${insc?"Cierra":"Hasta"} el ${fmtLargo(e.hasta)}` : "Es hoy")
+         : insc ? `Abre el ${fmtLargo(e.d)}`
+         : e.rango ? `Del ${e.d.slice(0,7)===e.hasta.slice(0,7) ? +e.d.slice(8) : fmtLargo(e.d)} al ${fmtLargo(e.hasta)}` : fmtFecha(e.d).replace(",","")};
+    }).filter(x=>{ const k=x.t+x.fecha; return !vistos.has(k) && vistos.add(k); });
+}
+
+const filaHoy = (n,s,t,det,ir,pronto) => `<button class="hoy-fila${pronto?" pronto":""}" data-hoy="${escHTML(ir)}">
+  <span class="n">${n}${s?`<small>${s}</small>`:""}</span><span class="q"><b>${escHTML(t)}</b><small>${escHTML(det)}</small></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
+const filaDias = x => filaHoy(x.d===0?"Hoy":x.d, x.d===0?"":x.d===1?"día":"días", x.t, x.s, x.ir, x.d<=INMINENTE);
+const irDe = x => x.clase ? "mat:"+x.o : "ex:"+x.ex.id;
+const filaDia = x => filaHoy(x.ini!=null?hm(x.ini):"Hoy", "", tituloDe(x),
+  (x.fin!=null ? `Hasta las ${hm(x.fin)}` : x.ex&&x.ex.detalle || (x.ini==null?"Sin hora cargada":"Tocá para ver el detalle"))+aulaTxt(x.aula), irDe(x));
+const cajaHoy = filas => filas.length ? `<div class="hoy-caja">${filas.join("")}</div>` : "";
+const principal = (arriba,t,datos,ir) => `<button class="hoy-pral" data-hoy="${escHTML(ir)}"><small>${escHTML(arriba)}</small><b>${escHTML(t)}</b>
+  <span class="hoy-datos">${datos.filter(x=>x[1]).map(x=>`<span><small>${escHTML(x[0])}</small><b>${escHTML(x[1])}</b></span>`).join("")}</span></button>`;
+const datosDe = (x,et) => [[et||"Horario", x.ini==null?"":x.fin!=null?`${hm(x.ini)} a ${hm(x.fin)}`:hm(x.ini)],
+  ["Aula",x.aula], x.clase ? ["Curso",x.curso] : ["Detalle",x.ex.detalle]];
+const invitar = (txt,boton,ir) => `<div class="hoy-caja"><div class="hoy-inv"><p>${txt}</p><button class="btn primario" data-hoy="${ir}">${boton}</button></div></div>`;
+
+function hoyHTML(){
+  const ya=new Date(), min=ya.getHours()*60+ya.getMinutes(), hoy=masDias(ya,0), f=isoDe(hoy);
+  const dia=diaDe(hoy), faltan=dia.filter(x=>terminaEn(x)>min), clases=dia.filter(x=>x.clase);
+  const rinde=dia.filter(x=>x.ex&&RINDE[x.ex.tipo]), entrega=dia.filter(x=>x.ex&&x.ex.tipo==="tp");
+  const enPeriodo=cuatrimestreDe(f)>0, fer=feriadoDe(f), conHorario=comsElegidas().length>0;
+  const mesa=acadVigentes().find(e=>e.ini<=0&&/^Exámenes finales/.test(e.t));
+
+  /* ---- la próxima fecha con clases ---- */
+  let prox=null;
+  for(let n=1;n<=21&&!prox;n++){ const fe=masDias(hoy,n), c=diaDe(fe).filter(x=>x.clase); if(c.length) prox={n,f:isoDe(fe),c}; }
+
+  const tit = rinde.length>1 ? `Hoy rendís ${rinde.length} exámenes` : rinde.length ? `Hoy rendís ${RINDE[rinde[0].ex.tipo]}`
+    : entrega.length ? `Hoy entregás ${entrega.length>1?entrega.length+" TP":"un TP"}`
+    : clases.length ? (faltan.length ? `Hoy cursás ${plural(clases.length,"materia","materias")}` : "Terminaste por hoy")
+    : !enPeriodo ? (mesa ? "Época de finales" : "Estás de receso")
+    : fer ? "Hoy no hay clases" : conHorario ? "Hoy no cursás" : "Tu día";
+
+  /* ---- la tarjeta grande y el resto del día ---- */
+  let izq="", heroAcad=null;
+  // en un día de examen manda el examen, aunque antes haya una clase
+  const pral=faltan.find(x=>x.ex&&RINDE[x.ex.tipo]) || faltan.find(x=>x.ini!=null) || faltan[0];
+  if(pral){
+    const cuando = pral.ini==null ? "Hoy" : pral.ini>min ? `Empieza en ${faltaTxt(pral.ini-min)}`
+      : pral.fin!=null ? `Ahora, hasta las ${hm(pral.fin)}` : "Ahora";
+    izq+=principal(cuando, tituloDe(pral), datosDe(pral), irDe(pral))+cajaHoy(faltan.filter(x=>x!==pral).map(filaDia));
+  } else if(prox){
+    const c=prox.c[0];
+    izq+=principal(prox.n===1?"Tu próxima clase es mañana":`Tu próxima clase es en ${prox.n} días`, tituloDe(c), datosDe(c,cap(fmtDia(prox.f))), irDe(c))
+      +cajaHoy(prox.c.slice(1).map(filaDia));
+  } else if(!enPeriodo){
+    const ac=acadHoy(120).filter(x=>x.e.k!=="feriado");
+    heroAcad=ac.find(x=>x.curso&&x.insc) || ac.find(x=>!x.curso) || ac[0];
+    if(heroAcad){ const e=heroAcad.e, i=heroAcad.insc;
+      izq+=principal(heroAcad.curso?"Ahora":"Lo próximo", heroAcad.t, [[i?"Abre":"Empieza",fmtLargo(e.d)],
+        e.rango?[i?"Cierra":"Termina",fmtLargo(e.hasta)]:["",""],
+        [heroAcad.curso?"Queda":"Falta",heroAcad.d===0?"Último día":plural(heroAcad.d,"día","días")]], heroAcad.ir); }
+  }
+  if(!Object.keys(ST.estados).length)
+    izq+=invitar("Marcá qué materias aprobaste y cuáles estás cursando, y esta pantalla se arma con lo tuyo.","Marcar mis materias","ver:materias");
+  else if(enPeriodo && !conHorario)
+    izq+=invitar("Todavía no armaste tu horario. Elegí tus comisiones y acá vas a ver las clases de cada día.","Armar mi horario","ver:grilla");
+  const fClase = clases.length ? f : prox ? prox.f : "";
+  if(fClase && +fClase.slice(0,4)>cicloHorario())
+    izq+=`<p class="hoy-nota">Este horario es del ciclo ${cicloHorario()} y puede haber cambiado. <button data-hoy="ver:grilla">Revisar mi horario</button></p>`;
+
+  /* ---- los que ya rendiste y no tienen nota ---- */
+  const sinNota=examenesOrdenados().filter(e=>{ const d=diasHasta(e.fecha);
+    return RINDE[e.tipo] && e.nota==null && (d<0 ? d>=-HOY_SIN_NOTA : d===0 && !faltan.some(x=>x.ex===e)); });
+  if(sinNota.length) izq+=`<h3>¿Cómo te fue?</h3>`+cajaHoy(sinNota.map(e=>
+    filaHoy("Nota","",`${TIPOS_EX[e.tipo]} de ${nombreMateriaEx(e)}`,diasHasta(e.fecha)===0?"Fue hoy. Tocá para cargarla":`Fue el ${fmtDia(e.fecha)}. Tocá para cargarla`,"nota:"+e.id)));
+
+  const man=diaDe(masDias(hoy,1));
+  if(pral && rinde.length && man.length) izq+=`<h3>Mañana</h3>`+cajaHoy(man.map(filaDia));
+
+  if(!enPeriodo){
+    const hab=MATERIAS.filter(m=>puedeRendir(m.o)), filas=[];
+    if(hab.length){
+      filas.push(filaHoy(hab.length,"",hab.length===1?"Final que podés rendir":"Finales que podés rendir",hab.map(m=>m.nombre).join(", "),"ver:avance"));
+      const m=hab.map(m=>{ const i=impactoDe(m.o); return {m,n:i.abreC.length+i.abreR.length}; }).sort((a,b)=>b.n-a.n)[0];
+      if(m.n && hab.length>1) filas.push(filaHoy(m.n,"",`Te conviene rendir ${m.m.nombre}`,`Destraba ${plural(m.n,"materia","materias")}`,"mat:"+m.m.o));
+      izq+=`<h3>Para ir preparando</h3>`+cajaHoy(filas);
+    }
+  }
+
+  /* ---- lo que se viene ---- */
+  const mios=examenesOrdenados().map(e=>({e,d:diasHasta(e.fecha)})).filter(x=>x.d>0&&x.d<=HOY_ADELANTE&&!(pral&&rinde.length&&x.d===1))
+    .map(({e,d})=>({d,ir:"ex:"+e.id,t:`${TIPOS_EX[e.tipo]||"Examen"} de ${nombreMateriaEx(e)}`,
+      s:cap(fmtDia(e.fecha))+(e.hora?`, ${e.hora}`:"")+(e.detalle?` · ${e.detalle}`:"")}));
+  let ac=acadHoy(HOY_ADELANTE);
+  if(!enPeriodo){ const ini=acadHoy(120).find(x=>/clases$/.test(x.t)&&!x.curso&&x.t!=="Fin de clases"); if(ini&&!ac.some(x=>x.t===ini.t)) ac.push(ini);
+    const fin=acadHoy(120).find(x=>/^Exámenes finales/.test(x.t)); if(fin&&!ac.some(x=>x.t===fin.t)) ac.push(fin); }
+  if(heroAcad) ac=ac.filter(x=>x.ir!==heroAcad.ir||x.t!==heroAcad.t);
+  const porDia=(a,b)=>a.d-b.d, todos=[...mios,...ac].sort(porDia);
+  let der="";
+  if(todos.length) der+=`<h3>Lo que se viene</h3>`+cajaHoy(todos.slice(0,6).map(filaDias))
+    +(todos.length>6?`<p class="hoy-nota"><button data-hoy="ver:agenda">Ver todo en la Agenda</button></p>`:"");
+  const vistos=new Set();
+  const gr=(usuario?grEventosTodos:[]).filter(e=>e&&typeof e.fecha==="string").map(e=>({e,d:diasHasta(e.fecha)}))
+    .filter(({e,d})=>{ const k=e.fecha+"|"+(e.titulo||""); return d>=0&&d<=14&&!vistos.has(k)&&vistos.add(k); }).sort(porDia).slice(0,4)
+    .map(({e,d})=>({d,ir:"gr:"+e.gid,t:`${GR_TIPOS[e.tipo]||"Evento"}: ${e.titulo||"Sin título"}`,
+      s:`${cap(fmtDia(e.fecha))}${e.hora?`, ${e.hora}`:""} · ${e.grupo||"Grupo"}`}));
+  if(gr.length) der+=`<h3>En tus grupos</h3>`+cajaHoy(gr.map(filaDias));
+  if(!der) der=`<h3>Lo que se viene</h3><div class="vacio">Nada en los próximos ${HOY_ADELANTE} días.</div>`;
+
+  return `<div class="hoy"><div class="hoy-cab"><p>${escHTML(cap(hoy.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"}).replace(",","")))}${fer?" · "+escHTML(fer.t):""}</p><h2>${tit}</h2></div>
+    ${izq?`<div class="hoy-col">${izq}</div>`:""}<div class="hoy-col">${der}</div></div>`;
+}
+let hoyPintado="";
+function renderHoy(){ hoyPintado=hoyHTML(); $("#vista-hoy").innerHTML=hoyPintado; }
+/* La cuenta regresiva corre sola. Sólo repinta si algo cambió, para no sacarle el
+   foco a quien está recorriendo la pantalla con el teclado. */
+function refrescarHoy(){ if(vista==="hoy" && !document.hidden && hoyHTML()!==hoyPintado) renderHoy(); }
+setInterval(refrescarHoy,30000);
+document.addEventListener("visibilitychange",refrescarHoy);
+
+const irA = v => $(`.nav-int button[data-vista="${v}"]`).click();
+$("#vista-hoy").onclick=ev=>{
+  const b=ev.target.closest("[data-hoy]"); if(!b) return;
+  const i=b.dataset.hoy.indexOf(":"), q=b.dataset.hoy.slice(0,i), v=b.dataset.hoy.slice(i+1);
+  if(q==="ver") irA(v);
+  if(q==="mat") abrirModal(+v);
+  if(q==="ex") abrirModalExamen(+v);
+  if(q==="nota") abrirNotaHoy(+v);
+  if(q==="gr") irDesdeAviso("?v=compartido&g="+encodeURIComponent(v));
+  if(q==="acad"){ const d=new Date(v+"T00:00"); calAnio=d.getFullYear(); calMes=d.getMonth(); calSel=d.getDate(); irA("agenda"); }
+};
+/* Cargar la nota. En un final aprobado ofrece además pasar la materia a aprobada,
+   que es lo que mueve el promedio y las correlativas. */
+function abrirNotaHoy(id){
+  const e=(ST.examenes||[]).find(x=>x.id===id); if(!e) return;
+  const final=e.tipo==="final" && e.o!=null && porOrden[e.o] && !aprobada(e.o);
+  $("#modal").innerHTML=`<button class="cerrar" onclick="cerrarModal()">✕</button>
+    <h3>¿Cómo te fue?</h3><div class="sub">${TIPOS_EX[e.tipo]} de ${escHTML(nombreMateriaEx(e))} · ${fmtFecha(e.fecha)}</div>
+    <section><label><b>Nota (de 1 a 10)</b><input id="hoyNota" class="inp-form" type="number" inputmode="numeric" min="1" max="10" step="1"></label></section>
+    ${final?`<section id="hoyAprob" hidden><label><input type="checkbox" id="hoyAprobar" checked> Marcar ${escHTML(nombreMateriaEx(e))} como aprobada con esta nota</label></section>`:""}
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primario" id="hoyGuardar">Guardar</button>
+      <button class="btn" onclick="cerrarModal()">Cancelar</button></div>`;
+  const inp=$("#hoyNota"), nota=()=>/^\d+$/.test(inp.value) && +inp.value>=1 && +inp.value<=10 ? +inp.value : null;
+  if(final) inp.oninput=()=>{ $("#hoyAprob").hidden=!(nota()>=4); };
+  $("#hoyGuardar").onclick=()=>{
+    const n=nota(); if(n==null) return toast("Poné un número del 1 al 10");
+    e.nota=n;
+    if(final && n>=4 && $("#hoyAprobar").checked){ ST.estados[e.o]="aprobada"; ST.notas[e.o]=n; }
+    guardar(); cerrarModal(); render(); toast("Nota guardada");
+  };
+  $("#velo").classList.add("abierto"); inp.focus();
 }
 
 /* ================= CALENDARIO ACADÉMICO DE LA FACULTAD =================
@@ -2815,9 +3078,9 @@ function renderPin(){
      cuánto falta—, igual que antes. Lo que cambió es a quiénes incluye: lo de
      4 a 7 días vive en el panel, no acá. */
   const cont = $("#pinEventos"); if (!cont) return;
-  /* En "Calendario compartido" el pin no va: esa solapa ya tiene su propio
-     aviso de eventos próximos y repetirlo arriba sobra. */
-  if (vista === "compartido" || !urgentes.length){ cont.innerHTML = ""; return; }
+  /* En "Calendario compartido" y en "Hoy" el pin no va: esas solapas ya muestran
+     lo que se viene y repetirlo arriba sobra. */
+  if (vista === "compartido" || vista === "hoy" || !urgentes.length){ cont.innerHTML = ""; return; }
   const fila = e => `<div class="pin-it">
     <span class="et${e.origen==="grupo"?" et-gr":""}"${e.origen==="grupo"?' title="Evento de un calendario compartido"':""}>${escHTML(e.et)}</span>
     <span class="q">${escHTML(e.q)}</span>
@@ -3367,7 +3630,7 @@ function abrirModalExamen(id){
     guardar();
     cerrarModal();
     //
-    if(vista!=="eventos") vista="agenda";
+    if(vista!=="hoy") vista="agenda";
     marcarSolapa();
     VISTAS.forEach(v=>$("#vista-"+v).hidden=v!==vista);
     render();
@@ -3808,6 +4071,7 @@ async function grRefrescar(){
   grCargando = false; guardar(); actualizarBadge();
   grPrecargados = true;      // ya están frescos: la precarga no tiene que repetirlo
   renderPin();               // el pin muestra estos eventos, hay que repintarlo
+  refrescarHoy();
   renderCompartido();
 }
 
@@ -4047,7 +4311,7 @@ async function precargarGrupos(){
     await grCargarGrupos();
     await grCargarResumen();
     grPrecargados = true;
-    renderPin(); actualizarBadge();
+    renderPin(); actualizarBadge(); refrescarHoy();
   } catch(_){ /* sin señal: queda para cuando se abra la pestaña */ }
 }
 
@@ -4794,13 +5058,14 @@ function pintarPie(){
    computadora, lo encuentra igual en el celular. */
 /* Las solapas van en este orden y no se mueven. "instalar" ya no está: la
    instalación se abre con el botón ⬇ del encabezado, al lado del de actualizar. */
-const VISTAS = ["materias","grilla","agenda","compartido","mapa","simulador","avance"];
+const VISTAS = ["hoy","materias","grilla","agenda","compartido","mapa","simulador","avance"];
 
 function render(){
   pintarPie();
   renderPin();
   renderBanner();
   actualizarBadge();
+  if (vista==="hoy") renderHoy();
   if (vista==="materias") renderMaterias();
   if (vista==="grilla") renderGrilla();
   if (vista==="compartido") renderCompartido();

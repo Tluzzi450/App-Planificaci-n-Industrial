@@ -29,7 +29,7 @@ function dump(doc,et){
 const EST={estados:{1:"aprobada",2:"aprobada",3:"regular",4:"cursando"},notas:{1:9,2:7},
  examenes:[{id:1,o:3,tipo:"parcial",fecha:iso(2),notas:""},{id:2,o:4,tipo:"final",fecha:iso(20),notas:""}]};
 const s=await abrir(EST);
-for(const v of ["materias","grilla","agenda","compartido","mapa","simulador","avance"]){
+for(const v of ["hoy","materias","grilla","agenda","compartido","mapa","simulador","avance"]){
   ir(s.d,v); await esperar(320); dump(s.d,v);
 }
 // panel de métricas abierto
@@ -37,4 +37,5 @@ const bm=s.d.querySelector("#verMetricas"); if(bm){ bm.click(); await esperar(25
 const g=await conGrupo([GRP("g1","Comisión 3I5",{a:EVG("Parcial de Física",iso(4))})]);
 await esperar(250); dump(g.d,"grupo");
 console.log("\n--- total:",vistos.size);
+process.exit(0);   // «Hoy» deja un reloj andando y el proceso no terminaría solo
 })();

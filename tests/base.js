@@ -24,6 +24,8 @@ async function abrir(est={},op={}){
    w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});
    w.HTMLCanvasElement.prototype.getContext=()=>null;
    if(op.avisos) w.AVISOS_URL=op.avisos;
+   if(op.ahora){ const D=w.Date, fijo=new D(op.ahora).getTime();   // reloj quieto: "2027-04-07T17:10"
+    w.Date=class extends D{constructor(...x){x.length?super(...x):super(fijo)} static now(){return fijo}}; }
    w.FB_CONFIG={apiKey:"X",authDomain:"x.firebaseapp.com",projectId:"x"};
    w.errores=[];w.addEventListener("error",e=>w.errores.push(e.message));
   }});

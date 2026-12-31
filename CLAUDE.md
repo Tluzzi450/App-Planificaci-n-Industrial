@@ -47,7 +47,7 @@ las de Industrial), `CALENDARIO_ACAD`, `CICLO`.
 con `render()`. Materias: `sin | cursando | regular | aprobada | desaprobada`. La grilla se guarda como
 `curso|materia` (`claveCom`), no por id. No cambies la forma de `ST` sin migración: hay estudiantes con datos cargados.
 
-**Vistas** (`data-vista`): `materias grilla agenda compartido mapa simulador avance`, en orden fijo.
+**Vistas** (`data-vista`): `hoy materias grilla agenda compartido mapa simulador avance`, en orden fijo. Abre en `hoy`.
 
 **Firestore:** `usuarios/{uid}` (sólo su dueño), `grupos/{gid}` con `eventos` y `comentarios` (sólo miembros, hasta 10),
 `invitaciones/{codigo}` (se lee por código exacto, no se puede listar), `aparatos/{fid}` (dispositivos con notificaciones; nadie los lee).

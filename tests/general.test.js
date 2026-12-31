@@ -5,7 +5,7 @@ const s=await abrir({estados:{1:"aprobada"},notas:{1:9},
            {id:2,o:2,tipo:"final",fecha:iso(20),notas:""}]});
 
 console.log("\n=== TODAS LAS VISTAS ===");
-for(const v of ["materias","grilla","agenda","compartido","mapa","simulador","avance"]){
+for(const v of ["hoy","materias","grilla","agenda","compartido","mapa","simulador","avance"]){
  ir(s.d,v); await esperar(130);
  chk(!s.d.querySelector("#vista-"+v).hidden,`'${v}'`);
 }
