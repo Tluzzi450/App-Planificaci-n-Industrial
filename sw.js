@@ -14,7 +14,7 @@
  * También muestra las notificaciones: el navegador se las entrega a este archivo
  * aunque la app esté cerrada. Las manda avisos/Codigo.gs.
  */
-const VERSION = "2026.12.28c";
+const VERSION = "2026.12.31";
 const CACHE = "planificador-industrial-" + VERSION;
 
 const ESENCIALES = [

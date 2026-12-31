@@ -1,8 +1,9 @@
-# Estado del proyecto — 28 de diciembre de 2026
+# Estado del proyecto — 31 de diciembre de 2026
 
 ## Versiones
 
-- **2026.12.28c**: encabezado nuevo.
+- **2026.12.31**: en el celular la barra de solapas va fija abajo.
+- La 2026.12.28c sumó el encabezado nuevo.
 - La 2026.12.28b (28/12/2026) sumó avisos del calendario académico con anticipación y antes del cierre de inscripciones.
 - La 2026.12.28 sumó, sobre la 2026.12.14:
   - notificaciones push (ver `NOTIFICACIONES.md`), ya conectadas al script por `AVISOS_URL` en `config.js`;
@@ -57,6 +58,7 @@ La recomendación fue empezar por las dos primeras.
 | Avisos | Notificaciones push desde el 23/12/2026, a pedido de Tomás: un aviso diario (hoy, mañana, 3 días) y los cambios de grupo al momento. Ver `NOTIFICACIONES.md`. En la app: pin rojo a 3 días o menos (no aparece en Calendario compartido), «Eventos próximos» del grupo a 7 días, burbujas en las solapas, .ics con alarmas y Google Calendar |
 | Burbujas | Sin eventos no se muestra nada, nunca «0». Mismo criterio en Agenda y Calendario compartido |
 | Encabezado | Título «Ingeniería Industrial», logo a la derecha y, en el celular, un solo renglón con el isotipo (lo eligió Tomás el 28/12/2026). Sólo tema y avatar; lo demás en el menú de cuenta. Anillo verde = sincronizado, amarillo = no |
+| Solapas en el celular | Fijas abajo (hasta 720 px): Materias, Horario, Agenda, Avance y «Más», que abre Calendario compartido, Mapa y Simulador. En la compu siguen arriba (pedido de Tomás, 31/12/2026) |
 | Eventos de grupo | Edita cualquier miembro y figura «editado por»; borra sólo el autor o quien creó el grupo |
 | Básicas | Sólo comisiones de Industrial, tanto en los datos embebidos como al importar |
 | Mapa | Tocar fija una materia. Color de línea = tipo de correlativa; anillo y pulso = dirección. «¿Y si la apruebo?» no guarda nada |
